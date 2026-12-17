@@ -1,5 +1,9 @@
 # 更新日志
 
+## v0.1.0 — 2026-12-17
+
+- 首发 v0.1.0：包含 Cordis 预热插件（支持 PowerShell 5.1 与 pwsh 7.7.1，契约测试 5/5 通过，双版本 5 组 A/B 验收全通过）及 DSH 工具选择/等待提速规则。
+
 ## v0.1.0 (2026-12-17)
 
 - 新增 Cordis 插件 `dsh-pwsh-prewarm`（`name = 'dsh-pwsh-prewarm'`, `inject = ['shell']`），默认关闭（`enabled: false`），开启后以非破坏方式包装 `ctx.shell.execute`。
