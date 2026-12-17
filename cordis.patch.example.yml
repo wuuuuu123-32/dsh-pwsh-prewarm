@@ -1,0 +1,16 @@
+# 可选接入片段（默认关闭；确认试用可设为 disabled: false / enabled: true）
+# 合并到桌面版 profile：
+#   C:\Users\123\.dsh\profiles\desktop\cordis.patch.yml
+#
+# 一键回退方法：
+#   将 `disabled: false` 改回 `disabled: true`（或删除整段）并重启 DSH。
+
+- insert:
+    - id: pwsh-prewarm
+      name: dsh-pwsh-prewarm
+      disabled: true
+      config:
+        enabled: false
+        maxGlobal: 2
+        maxPerKey: 1
+        idleTtlMs: 15000

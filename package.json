@@ -1,0 +1,54 @@
+{
+  "name": "dsh-pwsh-prewarm",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 一次性无状态 PowerShell 预热加速插件与工具提速规则：包装 ctx.shell 降低短前台 pwsh 冷启动延迟，受限沙箱与后台/stdin 透明透传。",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "pwsh",
+    "powershell",
+    "performance",
+    "prewarm"
+  ],
+  "homepage": "https://github.com/wuuuuu123-32/dsh-pwsh-prewarm#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuuuuu123-32/dsh-pwsh-prewarm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wuuuuu123-32/dsh-pwsh-prewarm/issues"
+  },
+  "author": "wuuuuu123-32",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./disposable": "./lib/disposable-pwsh.js",
+    "./baseline": "./lib/baseline-pwsh.js",
+    "./telemetry": "./lib/telemetry.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "rules/",
+    "cordis.patch.example.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.example.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/cordis-contract.test.mjs",
+    "bench": "node bench/run-ab-suite.mjs"
+  }
+}
